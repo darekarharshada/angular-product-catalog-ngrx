@@ -1,0 +1,40 @@
+<!-- <mat-toolbar class="navbar">
+  <div class="nav-left">
+    <a class="brand" routerLink="/products">
+      <mat-icon>inventory_2</mat-icon>
+      <span>ProductHub</span>
+    </a>
+    <nav class="nav-links">
+      <a mat-button routerLink="/products" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon>list</mat-icon> Products
+      </a>
+      <a mat-button routerLink="/products/add" routerLinkActive="active-link">
+        <mat-icon>add_circle</mat-icon> Add Product
+      </a>
+    </nav>
+  </div>
+
+  <span class="spacer"></span>
+
+  @if (productCount$ | async; as count) {
+    <span class="product-count">{{ count }} products</span>
+  }
+
+  @if (user$ | async; as user) {
+    <button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
+      <mat-icon>account_circle</mat-icon>
+      <span>{{ user.name }}</span>
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <div class="menu-user-info">
+        <strong>{{ user.name }}</strong>
+        <small>{{ user.email }}</small>
+        <small class="role-badge">{{ user.role }}</small>
+      </div>
+      <button mat-menu-item (click)="onLogout()">
+        <mat-icon>logout</mat-icon> Logout
+      </button>
+    </mat-menu>
+  }
+</mat-toolbar> -->

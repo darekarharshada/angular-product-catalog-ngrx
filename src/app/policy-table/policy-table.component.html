@@ -1,0 +1,19 @@
+<table>
+    <thead>
+        <tr>
+            <th>policyId</th>
+             <th>policyName</th>
+              <th>policyNumber</th>
+               <th>amount</th>
+                <th>expiryDate</th>
+                </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let policy of policies">
+            <td>{{policy.policyId}}</td>
+            <td>{{policy.policyName}}</td>
+            <td>{{policy.policyNumber}}</td>
+            <td>{{policy.amount}}</td>
+            <td>{{policy.expiryDate}}</td>
+    </tbody>
+    </table>

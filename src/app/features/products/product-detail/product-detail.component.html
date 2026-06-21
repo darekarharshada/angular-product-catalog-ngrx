@@ -1,0 +1,83 @@
+<div class="page-container">
+  <div class="back-nav">
+    <button mat-button routerLink="/products">
+      <mat-icon>arrow_back</mat-icon> Back to Products
+    </button>
+  </div>
+
+  @if (loading$ | async) {
+    <div class="loading-center">
+      <mat-spinner diameter="50"></mat-spinner>
+    </div>
+  }
+
+  @if (product$ | async; as product) {
+    <div class="detail-layout">
+      <div class="detail-image-section">
+        <img [src]="product.imageUrl" [alt]="product.name" class="product-image" />
+        <div class="image-actions">
+          <button mat-raised-button color="accent" (click)="editProduct()">
+            <mat-icon>edit</mat-icon> Edit Product
+          </button>
+          <button mat-raised-button color="warn" (click)="confirmDelete(product)">
+            <mat-icon>delete</mat-icon> Delete
+          </button>
+        </div>
+      </div>
+
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <div class="product-header">
+            <div>
+              <h1>{{ product.name }}</h1>
+              <mat-chip-set>
+                <mat-chip>{{ product.category }}</mat-chip>
+                <mat-chip class="stock-chip" [ngClass]="getStockClass(product.stock)">
+                  {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}
+                </mat-chip>
+              </mat-chip-set>
+            </div>
+            <div class="price-tag">${{ product.price | number:'1.2-2' }}</div>
+          </div>
+        </mat-card-header>
+
+        <mat-divider></mat-divider>
+
+        <mat-card-content>
+          <section class="detail-section">
+            <h3><mat-icon>description</mat-icon> Description</h3>
+            <p>{{ product.description }}</p>
+          </section>
+
+          <mat-divider></mat-divider>
+
+          <section class="detail-section">
+            <h3><mat-icon>info</mat-icon> Details</h3>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="label">Product ID</span>
+                <span class="value">#{{ product.id }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Category</span>
+                <span class="value">{{ product.category }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Price</span>
+                <span class="value price">${{ product.price | number:'1.2-2' }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Stock</span>
+                <span class="value" [ngClass]="getStockClass(product.stock)">{{ product.stock }} units</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Created At</span>
+                <span class="value">{{ product.createdAt | date:'mediumDate' }}</span>
+              </div>
+            </div>
+          </section>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

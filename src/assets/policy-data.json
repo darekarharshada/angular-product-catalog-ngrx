@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Anil Pandey",
+    "age": 30,
+    "city": "New York",
+    "policyName": "Health Insurance",
+    "policyNumber": "H123456789",
+    "premiumAmount": 5000
+  },
+  {
+    "name": "Ravi Kumar",
+    "age": 25,
+    "city": "Mumbai",
+    "policyName": "Life Insurance",
+    "policyNumber": "L987654321",
+    "premiumAmount": 3000
+  },
+  {
+    "name": "Sara Lee",
+    "age": 28,
+    "city": "Los Angeles",
+    "policyName": "Auto Insurance",
+    "policyNumber": "A567890123",
+    "premiumAmount": 2000
+  },
+  {
+    "name": "John Doe",
+    "age": 35,
+    "city": "Chicago",
+    "policyName": "Home Insurance",
+    "policyNumber": "H345678901",
+    "premiumAmount": 4000
+  },
+  {
+    "name": "Emily Davis",
+    "age": 22,
+    "city": "San Francisco",
+    "policyName": "Travel Insurance",
+    "policyNumber": "T789012345",
+    "premiumAmount": 1500
+  },
+  {
+    "name": "Amit Sharma",
+    "age": 31,
+    "city": "Delhi",
+    "policyName": "Health Insurance",
+    "policyNumber": "H654321987",
+    "premiumAmount": 5200
+  },
+  {
+    "name": "Priya Mehta",
+    "age": 27,
+    "city": "Ahmedabad",
+    "policyName": "Life Insurance",
+    "policyNumber": "L321654987",
+    "premiumAmount": 3100
+  },
+  {
+    "name": "Rahul Verma",
+    "age": 29,
+    "city": "Pune",
+    "policyName": "Auto Insurance",
+    "policyNumber": "A741852963",
+    "premiumAmount": 2800
+  },
+  {
+    "name": "Sneha Kapoor",
+    "age": 33,
+    "city": "Bangalore",
+    "policyName": "Home Insurance",
+    "policyNumber": "H951753486",
+    "premiumAmount": 4500
+  },
+  {
+    "name": "Michael Scott",
+    "age": 40,
+    "city": "Scranton",
+    "policyName": "Business Insurance",
+    "policyNumber": "B123987456",
+    "premiumAmount": 8000
+  },
+  {
+    "name": "Dwight Schrute",
+    "age": 38,
+    "city": "Pennsylvania",
+    "policyName": "Farm Insurance",
+    "policyNumber": "F456123789",
+    "premiumAmount": 6700
+  },
+  {
+    "name": "Pam Beesly",
+    "age": 26,
+    "city": "Austin",
+    "policyName": "Travel Insurance",
+    "policyNumber": "T852369741",
+    "premiumAmount": 1900
+  },
+  {
+    "name": "Jim Halpert",
+    "age": 32,
+    "city": "Boston",
+    "policyName": "Life Insurance",
+    "policyNumber": "L789456123",
+    "premiumAmount": 3600
+  },
+  {
+    "name": "Angela Martin",
+    "age": 36,
+    "city": "Seattle",
+    "policyName": "Pet Insurance",
+    "policyNumber": "P963258741",
+    "premiumAmount": 2400
+  },
+  {
+    "name": "Kevin Malone",
+    "age": 41,
+    "city": "Houston",
+    "policyName": "Health Insurance",
+    "policyNumber": "H159357486",
+    "premiumAmount": 5900
+  },
+  {
+    "name": "Oscar Martinez",
+    "age": 34,
+    "city": "Miami",
+    "policyName": "Tax Insurance",
+    "policyNumber": "T456852147",
+    "premiumAmount": 4100
+  },
+  {
+    "name": "Stanley Hudson",
+    "age": 45,
+    "city": "Detroit",
+    "policyName": "Retirement Insurance",
+    "policyNumber": "R258369147",
+    "premiumAmount": 7200
+  },
+  {
+    "name": "Kelly Kapoor",
+    "age": 24,
+    "city": "Jaipur",
+    "policyName": "Fashion Insurance",
+    "policyNumber": "F789321654",
+    "premiumAmount": 2100
+  },
+  {
+    "name": "Ryan Howard",
+    "age": 27,
+    "city": "Hyderabad",
+    "policyName": "Startup Insurance",
+    "policyNumber": "S357159486",
+    "premiumAmount": 5300
+  },
+  {
+    "name": "Creed Bratton",
+    "age": 50,
+    "city": "Las Vegas",
+    "policyName": "Property Insurance",
+    "policyNumber": "P147258369",
+    "premiumAmount": 9100
+  }
+]

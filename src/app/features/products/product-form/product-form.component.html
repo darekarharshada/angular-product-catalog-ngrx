@@ -1,0 +1,111 @@
+<div class="page-container">
+  <div class="back-nav">
+    <button mat-button routerLink="/products">
+      <mat-icon>arrow_back</mat-icon> Back to Products
+    </button>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar color="primary">{{ isEditMode ? 'edit' : 'add_box' }}</mat-icon>
+      <mat-card-title>{{ title }}</mat-card-title>
+      <mat-card-subtitle>{{ isEditMode ? 'Update product information below' : 'Fill in the details for your new product' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-divider></mat-divider>
+
+    <mat-card-content>
+      @if (error$ | async; as error) {
+        <div class="error-banner">
+          <mat-icon>error_outline</mat-icon> {{ error }}
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="span-2">
+            <mat-label>Product Name</mat-label>
+            <input matInput formControlName="name" placeholder="e.g., iPhone 15 Pro" />
+            <mat-icon matSuffix>label</mat-icon>
+            @if (form.get('name')?.invalid && form.get('name')?.touched) {
+              <mat-error>Name must be at least 3 characters</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="span-2">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="3" placeholder="Describe the product..."></textarea>
+            @if (form.get('description')?.invalid && form.get('description')?.touched) {
+              <mat-error>Description must be at least 10 characters</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              @for (cat of categories; track cat) {
+                <mat-option [value]="cat">{{ cat }}</mat-option>
+              }
+            </mat-select>
+            <mat-icon matSuffix>category</mat-icon>
+            @if (form.get('category')?.invalid && form.get('category')?.touched) {
+              <mat-error>Category is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Price ($)</mat-label>
+            <input matInput type="number" formControlName="price" placeholder="0.00" step="0.01" />
+            <span matTextPrefix>$&nbsp;</span>
+            @if (form.get('price')?.invalid && form.get('price')?.touched) {
+              <mat-error>Price must be greater than 0</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Stock Quantity</mat-label>
+            <input matInput type="number" formControlName="stock" placeholder="0" />
+            <mat-icon matSuffix>inventory</mat-icon>
+            @if (form.get('stock')?.invalid && form.get('stock')?.touched) {
+              <mat-error>Stock must be 0 or more</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Image URL</mat-label>
+            <input matInput formControlName="imageUrl" placeholder="https://..." />
+            <mat-icon matSuffix>image</mat-icon>
+            @if (form.get('imageUrl')?.invalid && form.get('imageUrl')?.touched) {
+              <mat-error>Image URL is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        @if (form.get('imageUrl')?.value) {
+          <div class="image-preview">
+            <p>Image Preview:</p>
+            <img [src]="form.get('imageUrl')?.value" alt="Preview" />
+          </div>
+        }
+
+        <div class="form-actions">
+          <button mat-stroked-button type="button" routerLink="/products">Cancel</button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="form.invalid || (loading$ | async)"
+          >
+            @if (loading$ | async) {
+              <mat-spinner diameter="20"></mat-spinner>
+              <span>Saving...</span>
+            } @else {
+              <mat-icon>{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+              <span>{{ submitLabel }}</span>
+            }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
